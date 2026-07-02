@@ -1,0 +1,139 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Saira! 🎂❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            background: radial-gradient(circle at center, #ffe4e6, #fce7f3, #e11d48);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+        }
+
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-animation { animation: float 3s ease-in-out infinite; }
+
+        .hidden-content { display: none; }
+        
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .gift-box {
+            transition: transform 0.5s ease;
+            cursor: pointer;
+        }
+        
+        .gift-box:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div id="particles-container"></div>
+
+    <!-- Main Section -->
+    <div id="main-view" class="glass p-8 md:p-12 max-w-lg w-full text-center text-white">
+        <h1 class="text-4xl md:text-6xl font-cursive mb-6 float-animation">Happy Birthday, saira 🎂❤️</h1>
+        <p class="text-lg mb-8 opacity-90">Today is all about celebrating your beautiful smile and the happiness you bring into everyone's life. Wishing you endless joy, love, and magical moments. ✨</p>
+        <button onclick="openGift()" class="bg-white text-rose-600 px-8 py-3 rounded-full font-semibold hover:bg-rose-50 transition transform hover:scale-105 shadow-xl">
+            Open Your Birthday Gift 🎁
+        </button>
+    </div>
+
+    <!-- Gift Reveal Section -->
+    <div id="gift-view" class="hidden-content glass p-8 md:p-12 max-w-lg w-full text-center text-white">
+        <div id="gift-container" class="text-6xl mb-6 cursor-pointer" onclick="revealMessage()">🎁</div>
+        <div id="message-container" class="hidden text-xl md:text-2xl font-light italic leading-relaxed"></div>
+    </div>
+
+    <!-- Audio Toggle -->
+    <button onclick="toggleMusic()" class="fixed bottom-6 right-6 bg-white/20 p-3 rounded-full backdrop-blur-md text-white hover:bg-white/30">
+        <span id="audio-icon">🎵</span>
+    </button>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        let isMusicPlaying = false;
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                music.pause();
+                document.getElementById('audio-icon').textContent = '🔇';
+            } else {
+                music.play().catch(() => {});
+                document.getElementById('audio-icon').textContent = '🎵';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        function openGift() {
+            document.getElementById('main-view').classList.add('hidden');
+            document.getElementById('gift-view').classList.remove('hidden-content');
+        }
+
+        function revealMessage() {
+            const container = document.getElementById('message-container');
+            const gift = document.getElementById('gift-container');
+            gift.innerHTML = '✨';
+            container.classList.remove('hidden');
+            
+            const text = "Happy Birthday, Saira Bashir ❤️\n\nI just wanna be yours.\nToday, tomorrow, and every beautiful moment in between.\n\nMay your life always be filled with happiness, love, and endless smiles. ✨🎂";
+            let i = 0;
+            function typeWriter() {
+                if (i < text.length) {
+                    container.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            }
+            typeWriter();
+        }
+
+        // Particle effect
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            for(let i=0; i<30; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'absolute';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = Math.random() * 100 + 'vh';
+                p.style.color = 'white';
+                p.style.fontSize = Math.random() * 20 + 10 + 'px';
+                p.textContent = Math.random() > 0.5 ? '❤️' : '✨';
+                p.style.opacity = Math.random();
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+    </script>
+</body>
+</html>
